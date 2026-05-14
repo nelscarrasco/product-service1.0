@@ -5,8 +5,8 @@ import com.musicstore.productservice.model.Productosos;
 import java.util.List;
 
 public interface ProductososRepository extends JpaRepository<Productosos, Long> {
-    List<Productosos> findByActivateTrue();
-    List<Productosos> findByCategoriaId(Long categoriaId);
-    List<Productosos> findByMarcasId(Long marcaId);
+    List<Productosos> findByActiveTrue();
+    List<Productosos> findByCategoryId(Long categoryId);
+    List<Productosos> findByBrandId(Long brandId);
     boolean existsBySku(String sku);
 }

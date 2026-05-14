@@ -24,11 +24,13 @@ public class CategoriaController {
         this.categoriaService = categoriaService;
     }
 
+    // GET /api/categorias
     @GetMapping
     public ResponseEntity<List<Categoria>> findAll() {
         return ResponseEntity.ok(categoriaService.findAll());
     }
 
+    // GET /api/categorias/{id}
     @GetMapping("/{id}")
     public ResponseEntity<Categoria> findById(@PathVariable Long id) {
         return categoriaService.findById(id)
@@ -36,16 +38,21 @@ public class CategoriaController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
+    // POST /api/categorias
+    // Body: { "name": "Guitarras", "description": "..." }
     @PostMapping
     public ResponseEntity<Categoria> save(@RequestBody Categoria categoria) {
         return ResponseEntity.status(HttpStatus.CREATED).body(categoriaService.save(categoria));
     }
 
+    // PUT /api/categorias/{id}
     @PutMapping("/{id}")
-    public ResponseEntity<Categoria> update(@PathVariable Long id, @RequestBody Categoria categoria) {
+    public ResponseEntity<Categoria> update(@PathVariable Long id,
+                                            @RequestBody Categoria categoria) {
         return ResponseEntity.ok(categoriaService.update(id, categoria));
     }
 
+    // DELETE /api/categorias/{id}
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         categoriaService.delete(id);

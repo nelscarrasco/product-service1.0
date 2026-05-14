@@ -24,11 +24,13 @@ public class ProductController {
         this.productosoService = productosoService;
     }
 
+    // GET /api/productos
     @GetMapping
     public ResponseEntity<List<Productosos>> findAll() {
         return ResponseEntity.ok(productosoService.findAll());
     }
 
+    // GET /api/productos/{id}
     @GetMapping("/{id}")
     public ResponseEntity<Productosos> findById(@PathVariable Long id) {
         return productosoService.findById(id)
@@ -36,26 +38,34 @@ public class ProductController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    @GetMapping("/categoria/{categoriaId}")
-    public ResponseEntity<List<Productosos>> findByCategoria(@PathVariable Long categoriaId) {
-        return ResponseEntity.ok(productosoService.findByCategoria(categoriaId));
+    // GET /api/productos/categoria/{categoryId}
+    @GetMapping("/categoria/{categoryId}")
+    public ResponseEntity<List<Productosos>> findByCategoria(@PathVariable Long categoryId) {
+        return ResponseEntity.ok(productosoService.findByCategoria(categoryId));
     }
 
-    @GetMapping("/marca/{marcaId}")
-    public ResponseEntity<List<Productosos>> findByMarca(@PathVariable Long marcaId) {
-        return ResponseEntity.ok(productosoService.findByMarca(marcaId));
+    // GET /api/productos/marca/{brandId}
+    @GetMapping("/marca/{brandId}")
+    public ResponseEntity<List<Productosos>> findByMarca(@PathVariable Long brandId) {
+        return ResponseEntity.ok(productosoService.findByMarca(brandId));
     }
 
+    // POST /api/productos
+    // Body: { "name": "Stratocaster", "description": "...", "price": 999.99,
+    //         "sku": "FEN-STRAT-001", "category": {"id": 1}, "brand": {"id": 1} }
     @PostMapping
     public ResponseEntity<Productosos> save(@RequestBody Productosos producto) {
         return ResponseEntity.status(HttpStatus.CREATED).body(productosoService.save(producto));
     }
 
+    // PUT /api/productos/{id}
     @PutMapping("/{id}")
-    public ResponseEntity<Productosos> update(@PathVariable Long id, @RequestBody Productosos producto) {
+    public ResponseEntity<Productosos> update(@PathVariable Long id,
+                                              @RequestBody Productosos producto) {
         return ResponseEntity.ok(productosoService.update(id, producto));
     }
 
+    // DELETE /api/productos/{id}  (logical delete — sets active = false)
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         productosoService.delete(id);

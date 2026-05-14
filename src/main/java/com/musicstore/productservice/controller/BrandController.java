@@ -24,11 +24,13 @@ public class BrandController {
         this.marcasService = marcasService;
     }
 
+    // GET /api/marcas
     @GetMapping
     public ResponseEntity<List<Marcas>> findAll() {
         return ResponseEntity.ok(marcasService.findAll());
     }
 
+    // GET /api/marcas/{id}
     @GetMapping("/{id}")
     public ResponseEntity<Marcas> findById(@PathVariable Long id) {
         return marcasService.findById(id)
@@ -36,16 +38,21 @@ public class BrandController {
                 .orElse(ResponseEntity.notFound().build());
     }
 
+    // POST /api/marcas
+    // Body: { "name": "Fender", "countryOfOrigin": "USA" }
     @PostMapping
     public ResponseEntity<Marcas> save(@RequestBody Marcas marcas) {
         return ResponseEntity.status(HttpStatus.CREATED).body(marcasService.save(marcas));
     }
 
+    // PUT /api/marcas/{id}
     @PutMapping("/{id}")
-    public ResponseEntity<Marcas> update(@PathVariable Long id, @RequestBody Marcas marcas) {
+    public ResponseEntity<Marcas> update(@PathVariable Long id,
+                                         @RequestBody Marcas marcas) {
         return ResponseEntity.ok(marcasService.update(id, marcas));
     }
 
+    // DELETE /api/marcas/{id}
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         marcasService.delete(id);
