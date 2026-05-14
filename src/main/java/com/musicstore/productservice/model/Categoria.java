@@ -1,4 +1,4 @@
-package com.musicstore.Productosservice.model;
+package com.musicstore.productservice.model;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -18,7 +18,7 @@ public class Categoria {
     @Column(nullable = false, unique = true, length = 60)
     private String nombre;
 
-    @Column(columnDefinition = "TEXTO")
+    @Column(columnDefinition = "TEXT")
     private String descripcion;
 
     public Categoria() {
