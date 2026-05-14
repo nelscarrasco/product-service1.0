@@ -21,39 +21,39 @@ public class CategoriaService {
     }
 
     public List<Categoria> findAll() {
-        logger.info("Buscando todas las categorias");
+        logger.info("Fetching all categories");
         return categoriaRepository.findAll();
     }
 
     public Optional<Categoria> findById(Long id) {
-        logger.info("Buscando categoria con id: {}", id);
+        logger.info("Fetching category with id: {}", id);
         return categoriaRepository.findById(id);
     }
 
     public Categoria save(Categoria categoria) {
-        if (categoriaRepository.existsByNombre(categoria.getNombre())) {
-            throw new RuntimeException("Ya existe una categoria con ese nombre: "
-                + categoria.getNombre());
+        if (categoriaRepository.existsByName(categoria.getName())) {
+            throw new RuntimeException("A category with that name already exists: "
+                + categoria.getName());
         }
-        logger.info("Guardando categoria: {}", categoria.getNombre());
+        logger.info("Saving category: {}", categoria.getName());
         return categoriaRepository.save(categoria);
     }
 
     public Categoria update(Long id, Categoria categoriaDetails) {
         Categoria categoria = categoriaRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException(
-                        "Categoria no encontrada con id: " + id));
-        categoria.setNombre(categoriaDetails.getNombre());
-        categoria.setDescripcion(categoriaDetails.getDescripcion());
-        logger.info("Actualizando categoria con id: {}", id);
+                        "Category not found with id: " + id));
+        categoria.setName(categoriaDetails.getName());
+        categoria.setDescription(categoriaDetails.getDescription());
+        logger.info("Updating category with id: {}", id);
         return categoriaRepository.save(categoria);
     }
 
     public void delete(Long id) {
         if (!categoriaRepository.existsById(id)) {
-            throw new RuntimeException("Categoria no encontrada con id: " + id);
+            throw new RuntimeException("Category not found with id: " + id);
         }
-        logger.info("Eliminando categoria con id: {}", id);
+        logger.info("Deleting category with id: {}", id);
         categoriaRepository.deleteById(id);
     }
 }

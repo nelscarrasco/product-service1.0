@@ -16,28 +16,23 @@ public class Marcas {
     private Long id;
 
     @Column(nullable = false, unique = true, length = 80)
-    private String nombre;
+    private String name;
 
     @Column(length = 60)
-    private String PaisOrigen;
+    private String countryOfOrigin;
 
     public Marcas() {}
 
-
-    public Marcas(String nombre, String PaisOrigen) {
-        this.nombre = nombre;
-        this.PaisOrigen = PaisOrigen;
+    public Marcas(String name, String countryOfOrigin) {
+        this.name = name;
+        this.countryOfOrigin = countryOfOrigin;
     }
 
-
     public Long getId() { return id; }
-    public String getNombre() { return nombre; }
-    public String getPaisOrigen() { return PaisOrigen; }
-
+    public String getName() { return name; }
+    public String getCountryOfOrigin() { return countryOfOrigin; }
 
     public void setId(Long id) { this.id = id; }
-    public void setNombre(String nombre) { this.nombre = nombre; }
-    public void setPaisOrigen(String PaisOrigen) { this.PaisOrigen = PaisOrigen; }
+    public void setName(String name) { this.name = name; }
+    public void setCountryOfOrigin(String countryOfOrigin) { this.countryOfOrigin = countryOfOrigin; }
 }
-
-//sdafdsfadsfdasf

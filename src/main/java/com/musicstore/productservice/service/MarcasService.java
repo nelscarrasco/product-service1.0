@@ -21,39 +21,39 @@ public class MarcasService {
     }
 
     public List<Marcas> findAll() {
-        logger.info("Buscando todas las marcas");
+        logger.info("Fetching all brands");
         return marcasRepository.findAll();
     }
 
     public Optional<Marcas> findById(Long id) {
-        logger.info("Buscando marca con id: {}", id);
+        logger.info("Fetching brand with id: {}", id);
         return marcasRepository.findById(id);
     }
 
     public Marcas save(Marcas marcas) {
-        if (marcasRepository.existsByNombre(marcas.getNombre())) {
-            throw new RuntimeException("Ya existe una marca con ese nombre: "
-                    + marcas.getNombre());
+        if (marcasRepository.existsByName(marcas.getName())) {
+            throw new RuntimeException("A brand with that name already exists: "
+                    + marcas.getName());
         }
-        logger.info("Guardando marca: {}", marcas.getNombre());
+        logger.info("Saving brand: {}", marcas.getName());
         return marcasRepository.save(marcas);
     }
 
     public Marcas update(Long id, Marcas marcasDetails) {
         Marcas marcas = marcasRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException(
-                        "Marca no encontrada con id: " + id));
-        marcas.setNombre(marcasDetails.getNombre());
-        marcas.setPaisOrigen(marcasDetails.getPaisOrigen());
-        logger.info("Actualizando marca con id: {}", id);
+                        "Brand not found with id: " + id));
+        marcas.setName(marcasDetails.getName());
+        marcas.setCountryOfOrigin(marcasDetails.getCountryOfOrigin());
+        logger.info("Updating brand with id: {}", id);
         return marcasRepository.save(marcas);
     }
 
     public void delete(Long id) {
         if (!marcasRepository.existsById(id)) {
-            throw new RuntimeException("Marca no encontrada con id: " + id);
+            throw new RuntimeException("Brand not found with id: " + id);
         }
-        logger.info("Eliminando marca con id: {}", id);
+        logger.info("Deleting brand with id: {}", id);
         marcasRepository.deleteById(id);
     }
 }

@@ -11,126 +11,72 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 
-
 @Entity
-@Table(name = "Productosos")
+@Table(name = "productosos")
 public class Productosos {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
-    
+
     @Column(nullable = false, length = 120)
-    private String nombre;
+    private String name;
 
     @Column(columnDefinition = "TEXT")
     private String description;
 
-    @Column(nullable = false, precision =  10, scale = 2)
-    private BigDecimal precio;
-    
+    @Column(nullable = false, precision = 10, scale = 2)
+    private BigDecimal price;
+
     @Column(nullable = false, unique = true, length = 40)
     private String sku;
 
     @ManyToOne
-    @JoinColumn(name = "Id_categoria", nullable = false)
-    private Categoria categoria;
+    @JoinColumn(name = "category_id", nullable = false)
+    private Categoria category;
 
     @ManyToOne
-    @JoinColumn(name = "id_marca", nullable = false)
-    private Marcas marcas; 
+    @JoinColumn(name = "brand_id", nullable = false)
+    private Marcas brand;
 
     @Column(nullable = false)
-    private Boolean activate = true; 
+    private Boolean active = true;
 
     @Column(nullable = false, updatable = false)
-    private LocalDateTime createAt = LocalDateTime.now();
+    private LocalDateTime createdAt = LocalDateTime.now();
 
-    public Productosos() {
-    }
+    public Productosos() {}
 
-    public Productosos(Long id, String nombre, String description, BigDecimal precio, String sku, Categoria categoria,
-            Marcas marcas, Boolean activate, LocalDateTime createAt) {
+    public Productosos(Long id, String name, String description, BigDecimal price, String sku,
+                       Categoria category, Marcas brand, Boolean active, LocalDateTime createdAt) {
         this.id = id;
-        this.nombre = nombre;
+        this.name = name;
         this.description = description;
-        this.precio = precio;
+        this.price = price;
         this.sku = sku;
-        this.categoria = categoria;
-        this.marcas = marcas;
-        this.activate = activate;
-        this.createAt = createAt;
+        this.category = category;
+        this.brand = brand;
+        this.active = active;
+        this.createdAt = createdAt;
     }
 
-    public Long getId() {
-        return id;
-    }
+    public Long getId() { return id; }
+    public String getName() { return name; }
+    public String getDescription() { return description; }
+    public BigDecimal getPrice() { return price; }
+    public String getSku() { return sku; }
+    public Categoria getCategory() { return category; }
+    public Marcas getBrand() { return brand; }
+    public Boolean getActive() { return active; }
+    public LocalDateTime getCreatedAt() { return createdAt; }
 
-    public void setId(Long id) {
-        this.id = id;
-    }
-
-    public String getNombre() {
-        return nombre;
-    }
-
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
-    }
-
-    public String getDescription() {
-        return description;
-    }
-
-    public void setDescription(String description) {
-        this.description = description;
-    }
-
-    public BigDecimal getPrecio() {
-        return precio;
-    }
-
-    public void setPrecio(BigDecimal precio) {
-        this.precio = precio;
-    }
-
-    public String getSku() {
-        return sku;
-    }
-
-    public void setSku(String sku) {
-        this.sku = sku;
-    }
-
-    public Categoria getCategoria() {
-        return categoria;
-    }
-
-    public void setCategoria(Categoria categoria) {
-        this.categoria = categoria;
-    }
-
-    public Marcas getMarcas() {
-        return marcas;
-    }
-
-    public void setMarcas(Marcas marcas) {
-        this.marcas = marcas;
-    }
-
-    public Boolean getActivate() {
-        return activate;
-    }
-
-    public void setActivate(Boolean activate) {
-        this.activate = activate;
-    }
-
-    public LocalDateTime getCreateAt() {
-        return createAt;
-    }
-
-    public void setCreateAt(LocalDateTime createAt) {
-        this.createAt = createAt;
-    }
+    public void setId(Long id) { this.id = id; }
+    public void setName(String name) { this.name = name; }
+    public void setDescription(String description) { this.description = description; }
+    public void setPrice(BigDecimal price) { this.price = price; }
+    public void setSku(String sku) { this.sku = sku; }
+    public void setCategory(Categoria category) { this.category = category; }
+    public void setBrand(Marcas brand) { this.brand = brand; }
+    public void setActive(Boolean active) { this.active = active; }
+    public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
 }

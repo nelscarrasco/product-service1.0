@@ -31,64 +31,64 @@ public class ProductosoService {
     }
 
     public List<Productosos> findAll() {
-        logger.info("Buscando todos los productos activos");
-        return productososRepository.findByActivateTrue();
+        logger.info("Fetching all active products");
+        return productososRepository.findByActiveTrue();
     }
 
     public Optional<Productosos> findById(Long id) {
-        logger.info("Buscando producto con id: {}", id);
+        logger.info("Fetching product with id: {}", id);
         return productososRepository.findById(id);
     }
 
-    public List<Productosos> findByCategoria(Long categoriaId) {
-        logger.info("Buscando productos por categoria id: {}", categoriaId);
-        return productososRepository.findByCategoriaId(categoriaId);
+    public List<Productosos> findByCategoria(Long categoryId) {
+        logger.info("Fetching products by category id: {}", categoryId);
+        return productososRepository.findByCategoryId(categoryId);
     }
 
-    public List<Productosos> findByMarca(Long marcaId) {
-        logger.info("Buscando productos por marca id: {}", marcaId);
-        return productososRepository.findByMarcasId(marcaId);
+    public List<Productosos> findByMarca(Long brandId) {
+        logger.info("Fetching products by brand id: {}", brandId);
+        return productososRepository.findByBrandId(brandId);
     }
 
     public Productosos save(Productosos producto) {
         if (productososRepository.existsBySku(producto.getSku())) {
-            throw new RuntimeException("Ya existe un producto con el SKU: "
+            throw new RuntimeException("A product with that SKU already exists: "
                     + producto.getSku());
         }
-        Categoria categoria = categoriaRepository.findById(
-                producto.getCategoria().getId())
+        Categoria category = categoriaRepository.findById(
+                producto.getCategory().getId())
                 .orElseThrow(() -> new RuntimeException(
-                        "Categoria no encontrada con id: "
-                        + producto.getCategoria().getId()));
-        Marcas marcas = marcasRepository.findById(
-                producto.getMarcas().getId())
+                        "Category not found with id: "
+                        + producto.getCategory().getId()));
+        Marcas brand = marcasRepository.findById(
+                producto.getBrand().getId())
                 .orElseThrow(() -> new RuntimeException(
-                        "Marca no encontrada con id: "
-                        + producto.getMarcas().getId()));
-        producto.setCategoria(categoria);
-        producto.setMarcas(marcas);
-        logger.info("Guardando producto: {}", producto.getNombre());
+                        "Brand not found with id: "
+                        + producto.getBrand().getId()));
+        producto.setCategory(category);
+        producto.setBrand(brand);
+        logger.info("Saving product: {}", producto.getName());
         return productososRepository.save(producto);
     }
 
     public Productosos update(Long id, Productosos productoDetails) {
         Productosos producto = productososRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException(
-                        "Producto no encontrado con id: " + id));
-        producto.setNombre(productoDetails.getNombre());
+                        "Product not found with id: " + id));
+        producto.setName(productoDetails.getName());
         producto.setDescription(productoDetails.getDescription());
-        producto.setPrecio(productoDetails.getPrecio());
-        producto.setActivate(productoDetails.getActivate());
-        logger.info("Actualizando producto con id: {}", id);
+        producto.setPrice(productoDetails.getPrice());
+        producto.setActive(productoDetails.getActive());
+        logger.info("Updating product with id: {}", id);
         return productososRepository.save(producto);
     }
 
     public void delete(Long id) {
         Productosos producto = productososRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException(
-                        "Producto no encontrado con id: " + id));
-        producto.setActivate(false);
-        logger.info("Desactivando producto con id: {}", id);
+                        "Product not found with id: " + id));
+        producto.setActive(false);
+        logger.info("Deactivating product with id: {}", id);
         productososRepository.save(producto);
     }
 }
