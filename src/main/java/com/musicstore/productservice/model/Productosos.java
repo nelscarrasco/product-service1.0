@@ -1,4 +1,4 @@
-package com.musicstore.Productosservice.model;
+package com.musicstore.productservice.model;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
@@ -23,7 +23,7 @@ public class Productosos {
     @Column(nullable = false, length = 120)
     private String nombre;
 
-    @Column(columnDefinition = "TEXTO")
+    @Column(columnDefinition = "TEXT")
     private String description;
 
     @Column(nullable = false, precision =  10, scale = 2)

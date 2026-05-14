@@ -1,90 +1,94 @@
-package com.musicstore.Productosservice.service;
+package com.musicstore.productservice.service;
 
-import java.util.Locale.Categoria;
-
+import java.util.List;
+import java.util.Optional;
+import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
-
-import com.musicstore.Productosservice.model.Marcas;
+import com.musicstore.productservice.model.Categoria;
+import com.musicstore.productservice.model.Marcas;
+import com.musicstore.productservice.model.Productosos;
+import com.musicstore.productservice.repository.CategoriaRepository;
+import com.musicstore.productservice.repository.MarcasRepository;
+import com.musicstore.productservice.repository.ProductososRepository;
 
 @Service
 public class ProductosoService {
+
     private static final Logger logger =
-            LoggerFactory.getLogger(ProductosService.class);
+            LoggerFactory.getLogger(ProductosoService.class);
 
-    private final ProductosRepository  ProductosRepository;
-    private final CategoriaRepository CategoriaRepository;
-    private final BrandRepository    brandRepository;
+    private final ProductososRepository productososRepository;
+    private final CategoriaRepository categoriaRepository;
+    private final MarcasRepository marcasRepository;
 
-    public ProductosService(ProductosRepository ProductosRepository,
-                          CategoriaRepository CategoriaRepository,
-                          MarcasRepository brandRepository) {
-        this.ProductosRepository  = ProductosRepository;
-        this.CategoriaRepository = CategoriaRepository;
-        this.brandRepository    = brandRepository;
+    public ProductosoService(ProductososRepository productososRepository,
+                             CategoriaRepository categoriaRepository,
+                             MarcasRepository marcasRepository) {
+        this.productososRepository = productososRepository;
+        this.categoriaRepository = categoriaRepository;
+        this.marcasRepository = marcasRepository;
     }
 
-    public List<Productos> findAll() {
-        logger.info("Buscando todos los Productosos activos");
-        return ProductosRepository.findByActivoTrue();
+    public List<Productosos> findAll() {
+        logger.info("Buscando todos los productos activos");
+        return productososRepository.findByActivateTrue();
     }
 
-    public Optional<Productos> findById(Long id) {
-        logger.info("Buscando Productoso con id: {}", id);
-        return ProductosRepository.findById(id);
+    public Optional<Productosos> findById(Long id) {
+        logger.info("Buscando producto con id: {}", id);
+        return productososRepository.findById(id);
     }
 
-    public List<Productos> findByCategoria(Long categoriaId) {
-        logger.info("Buscando Productosos por categoria id: {}", categoriaId);
-        return ProductosRepository.findByCategoriaId(categoriaId);
+    public List<Productosos> findByCategoria(Long categoriaId) {
+        logger.info("Buscando productos por categoria id: {}", categoriaId);
+        return productososRepository.findByCategoriaId(categoriaId);
     }
 
-    public List<Productos> findByMarca(Long marcaId) {
-        logger.info("Buscando Productosos por marca id: {}", marcaId);
-        return ProductosRepository.findByMarcaId(marcaId);
+    public List<Productosos> findByMarca(Long marcaId) {
+        logger.info("Buscando productos por marca id: {}", marcaId);
+        return productososRepository.findByMarcasId(marcaId);
     }
 
-    public Productos save(Productos Productos) {
-        if (ProductosRepository.existsBySku(Productos.getSku())) {
-            throw new RuntimeException("Ya existe un Productoso con el SKU: "
-                    + Productos.getSku());
+    public Productosos save(Productosos producto) {
+        if (productososRepository.existsBySku(producto.getSku())) {
+            throw new RuntimeException("Ya existe un producto con el SKU: "
+                    + producto.getSku());
         }
-        Categoria categoria = CategoriaRepository.findById(
-                Productos.getCategoria().getId())
+        Categoria categoria = categoriaRepository.findById(
+                producto.getCategoria().getId())
                 .orElseThrow(() -> new RuntimeException(
                         "Categoria no encontrada con id: "
-                        + Productos.getCategoria().getId()));
-        Brand marca = brandRepository.findById(
-                Productos.getMarca().getId())
+                        + producto.getCategoria().getId()));
+        Marcas marcas = marcasRepository.findById(
+                producto.getMarcas().getId())
                 .orElseThrow(() -> new RuntimeException(
                         "Marca no encontrada con id: "
-                        + Productos.getMarca().getId()));
-        Productos.setCategoria(categoria);
-        Productos.setMarca(marca);
-        logger.info("Guardando Productoso: {}", Productos.getNombre());
-        return ProductosRepository.save(Productos);
+                        + producto.getMarcas().getId()));
+        producto.setCategoria(categoria);
+        producto.setMarcas(marcas);
+        logger.info("Guardando producto: {}", producto.getNombre());
+        return productososRepository.save(producto);
     }
 
-    public Productos update(Long id, Productos ProductosDetails) {
-        Productos Productos = ProductosRepository.findById(id)
+    public Productosos update(Long id, Productosos productoDetails) {
+        Productosos producto = productososRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException(
-                        "Productoso no encontrado con id: " + id));
-        Productos.setNombre(ProductosDetails.getNombre());
-        Productos.setDescripcion(ProductosDetails.getDescripcion());
-        Productos.setPrecio(ProductosDetails.getPrecio());
-        Productos.setActivo(ProductosDetails.getActivo());
-        logger.info("Actualizando Productoso con id: {}", id);
-        return ProductosRepository.save(Productos);
+                        "Producto no encontrado con id: " + id));
+        producto.setNombre(productoDetails.getNombre());
+        producto.setDescription(productoDetails.getDescription());
+        producto.setPrecio(productoDetails.getPrecio());
+        producto.setActivate(productoDetails.getActivate());
+        logger.info("Actualizando producto con id: {}", id);
+        return productososRepository.save(producto);
     }
 
     public void delete(Long id) {
-        Productoso Productoso = ProductosRepository.findById(id)
+        Productosos producto = productososRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException(
-                        "Productoso no encontrado con id: " + id));
-        Productos.setActivo(false);
-        logger.info("Desactivando Productoso con id: {}", id);
-        ProductosRepository.save(Productos);
+                        "Producto no encontrado con id: " + id));
+        producto.setActivate(false);
+        logger.info("Desactivando producto con id: {}", id);
+        productososRepository.save(producto);
     }
-}
-
 }

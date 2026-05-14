@@ -1,7 +1,7 @@
 package com.musicstore.productservice.controller;
 
-import com.musicstore.productservice.model.Brand;
-import com.musicstore.productservice.service.BrandService;
+import com.musicstore.productservice.model.Marcas;
+import com.musicstore.productservice.service.MarcasService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -18,44 +18,37 @@ import java.util.List;
 @RequestMapping("/api/marcas")
 public class BrandController {
 
-    private final BrandService brandService;
+    private final MarcasService marcasService;
 
-    public BrandController(BrandService brandService) {
-        this.brandService = brandService;
+    public BrandController(MarcasService marcasService) {
+        this.marcasService = marcasService;
     }
 
-    // GET /api/marcas
     @GetMapping
-    public ResponseEntity<List<Brand>> findAll() {
-        return ResponseEntity.ok(brandService.findAll());
+    public ResponseEntity<List<Marcas>> findAll() {
+        return ResponseEntity.ok(marcasService.findAll());
     }
 
-    // GET /api/marcas/{id}
     @GetMapping("/{id}")
-    public ResponseEntity<Brand> findById(@PathVariable Long id) {
-        return brandService.findById(id)
+    public ResponseEntity<Marcas> findById(@PathVariable Long id) {
+        return marcasService.findById(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    // POST /api/marcas
     @PostMapping
-    public ResponseEntity<Brand> save(@RequestBody Brand brand) {
-        Brand saved = brandService.save(brand);
-        return ResponseEntity.status(HttpStatus.CREATED).body(saved);
+    public ResponseEntity<Marcas> save(@RequestBody Marcas marcas) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(marcasService.save(marcas));
     }
 
-    // PUT /api/marcas/{id}
     @PutMapping("/{id}")
-    public ResponseEntity<Brand> update(@PathVariable Long id,
-                                        @RequestBody Brand brand) {
-        return ResponseEntity.ok(brandService.update(id, brand));
+    public ResponseEntity<Marcas> update(@PathVariable Long id, @RequestBody Marcas marcas) {
+        return ResponseEntity.ok(marcasService.update(id, marcas));
     }
 
-    // DELETE /api/marcas/{id}
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
-        brandService.delete(id);
+        marcasService.delete(id);
         return ResponseEntity.noContent().build();
     }
 }

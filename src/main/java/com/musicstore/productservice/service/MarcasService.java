@@ -1,13 +1,12 @@
-package com.musicstore.Productosservice.service;
+package com.musicstore.productservice.service;
 
-import com.musicstore.Productosservice.model.Marcas;
-import com.musicstore.Productosservice.repository.MarcasRepository;
-
+import java.util.List;
+import java.util.Optional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
-import java.util.List;
-import java.util.Optional;
+import com.musicstore.productservice.model.Marcas;
+import com.musicstore.productservice.repository.MarcasRepository;
 
 @Service
 public class MarcasService {
@@ -32,7 +31,7 @@ public class MarcasService {
     }
 
     public Marcas save(Marcas marcas) {
-        if (MarcasRepository.existsByNombre(marcas.getNombre())) {
+        if (marcasRepository.existsByNombre(marcas.getNombre())) {
             throw new RuntimeException("Ya existe una marca con ese nombre: "
                     + marcas.getNombre());
         }
@@ -52,8 +51,7 @@ public class MarcasService {
 
     public void delete(Long id) {
         if (!marcasRepository.existsById(id)) {
-            throw new RuntimeException(
-                    "Marca no encontrada con id: " + id);
+            throw new RuntimeException("Marca no encontrada con id: " + id);
         }
         logger.info("Eliminando marca con id: {}", id);
         marcasRepository.deleteById(id);

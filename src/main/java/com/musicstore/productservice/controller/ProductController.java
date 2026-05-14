@@ -1,7 +1,7 @@
 package com.musicstore.productservice.controller;
 
-import com.musicstore.productservice.model.Product;
-import com.musicstore.productservice.service.ProductService;
+import com.musicstore.productservice.model.Productosos;
+import com.musicstore.productservice.service.ProductosoService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -18,60 +18,47 @@ import java.util.List;
 @RequestMapping("/api/productos")
 public class ProductController {
 
-    private final ProductService productService;
+    private final ProductosoService productosoService;
 
-    public ProductController(ProductService productService) {
-        this.productService = productService;
+    public ProductController(ProductosoService productosoService) {
+        this.productosoService = productosoService;
     }
 
-    // GET /api/productos
     @GetMapping
-    public ResponseEntity<List<Product>> findAll() {
-        return ResponseEntity.ok(productService.findAll());
+    public ResponseEntity<List<Productosos>> findAll() {
+        return ResponseEntity.ok(productosoService.findAll());
     }
 
-    // GET /api/productos/{id}
     @GetMapping("/{id}")
-    public ResponseEntity<Product> findById(@PathVariable Long id) {
-        return productService.findById(id)
+    public ResponseEntity<Productosos> findById(@PathVariable Long id) {
+        return productosoService.findById(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
 
-    // GET /api/productos/categoria/{categoriaId}
     @GetMapping("/categoria/{categoriaId}")
-    public ResponseEntity<List<Product>> findByCategoria(
-            @PathVariable Long categoriaId) {
-        return ResponseEntity.ok(
-                productService.findByCategoria(categoriaId));
+    public ResponseEntity<List<Productosos>> findByCategoria(@PathVariable Long categoriaId) {
+        return ResponseEntity.ok(productosoService.findByCategoria(categoriaId));
     }
 
-    // GET /api/productos/marca/{marcaId}
     @GetMapping("/marca/{marcaId}")
-    public ResponseEntity<List<Product>> findByMarca(
-            @PathVariable Long marcaId) {
-        return ResponseEntity.ok(
-                productService.findByMarca(marcaId));
+    public ResponseEntity<List<Productosos>> findByMarca(@PathVariable Long marcaId) {
+        return ResponseEntity.ok(productosoService.findByMarca(marcaId));
     }
 
-    // POST /api/productos
     @PostMapping
-    public ResponseEntity<Product> save(@RequestBody Product product) {
-        Product saved = productService.save(product);
-        return ResponseEntity.status(HttpStatus.CREATED).body(saved);
+    public ResponseEntity<Productosos> save(@RequestBody Productosos producto) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(productosoService.save(producto));
     }
 
-    // PUT /api/productos/{id}
     @PutMapping("/{id}")
-    public ResponseEntity<Product> update(@PathVariable Long id,
-                                          @RequestBody Product product) {
-        return ResponseEntity.ok(productService.update(id, product));
+    public ResponseEntity<Productosos> update(@PathVariable Long id, @RequestBody Productosos producto) {
+        return ResponseEntity.ok(productosoService.update(id, producto));
     }
 
-    // DELETE /api/productos/{id}
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
-        productService.delete(id);
+        productosoService.delete(id);
         return ResponseEntity.noContent().build();
     }
 }
